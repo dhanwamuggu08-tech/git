@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>dhanWa | Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #05070d, #0b1020, #05070d);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 153, 255, 0.18), transparent 25%),
+        radial-gradient(circle at 80% 30%, rgba(0, 153, 255, 0.12), transparent 25%),
+        radial-gradient(circle at 50% 80%, rgba(0, 153, 255, 0.14), transparent 30%);
+      z-index: -2;
+      animation: pulseBg 8s ease-in-out infinite alternate;
+    }
+
+    @keyframes pulseBg {
+      from {
+        transform: scale(1);
+        filter: blur(0px);
+      }
+      to {
+        transform: scale(1.05);
+        filter: blur(4px);
+      }
+    }
+
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #19a7ff;
+      border-radius: 50%;
+      box-shadow: 0 0 12px #19a7ff;
+      opacity: 0.6;
+      animation: floatUp linear infinite;
+    }
+
+    .particle:nth-child(1)  { left: 5%;  animation-duration: 14s; animation-delay: 0s; top: 100%; }
+    .particle:nth-child(2)  { left: 12%; animation-duration: 18s; animation-delay: 2s; top: 100%; }
+    .particle:nth-child(3)  { left: 20%; animation-duration: 12s; animation-delay: 1s; top: 100%; }
+    .particle:nth-child(4)  { left: 28%; animation-duration: 20s; animation-delay: 4s; top: 100%; }
+    .particle:nth-child(5)  { left: 35%; animation-duration: 13s; animation-delay: 3s; top: 100%; }
+    .particle:nth-child(6)  { left: 42%; animation-duration: 17s; animation-delay: 5s; top: 100%; }
+    .particle:nth-child(7)  { left: 50%; animation-duration: 11s; animation-delay: 1s; top: 100%; }
+    .particle:nth-child(8)  { left: 58%; animation-duration: 19s; animation-delay: 6s; top: 100%; }
+    .particle:nth-child(9)  { left: 66%; animation-duration: 15s; animation-delay: 2s; top: 100%; }
+    .particle:nth-child(10) { left: 74%; animation-duration: 21s; animation-delay: 4s; top: 100%; }
+    .particle:nth-child(11) { left: 82%; animation-duration: 16s; animation-delay: 2s; top: 100%; }
+    .particle:nth-child(12) { left: 90%; animation-duration: 14s; animation-delay: 3s; top: 100%; }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+      background: rgba(5, 10, 20, 0.7);
+      border-bottom: 1px solid rgba(0, 170, 255, 0.2);
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: #19a7ff;
+      text-shadow: 0 0 15px rgba(25, 167, 255, 0.8);
+    }
+
+    .nav-links a {
+      color: #d8ecff;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 15px;
+      transition: 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #19a7ff;
+      text-shadow: 0 0 12px rgba(25, 167, 255, 0.9);
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
+    }
+
+    .hero-box {
+      max-width: 1100px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 40px;
+      align-items: center;
+      background: rgba(10, 16, 30, 0.55);
+      border: 1px solid rgba(25, 167, 255, 0.25);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 0 35px rgba(0, 140, 255, 0.18);
+      animation: fadeUp 1s ease;
+    }
+
+    @keyframes fadeUp {
+      from {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .image-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .profile-ring {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, #19a7ff, #0047ff, #19a7ff);
+      box-shadow: 0 0 30px rgba(25, 167, 255, 0.5);
+      animation: glowSpin 6s linear infinite;
+    }
+
+    @keyframes glowSpin {
+      0% {
+        filter: drop-shadow(0 0 10px rgba(25, 167, 255, 0.4));
+      }
+      50% {
+        filter: drop-shadow(0 0 24px rgba(25, 167, 255, 0.8));
+      }
+      100% {
+        filter: drop-shadow(0 0 10px rgba(25, 167, 255, 0.4));
+      }
+    }
+
+    .profile-ring img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      background: #0c1324;
+    }
+
+    .hero-text h1 {
+      font-size: 54px;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .hero-text h1 span {
+      color: #19a7ff;
+      text-shadow: 0 0 18px rgba(25, 167, 255, 0.9);
+    }
+
+    .hero-text h2 {
+      font-size: 22px;
+      color: #b7d8ff;
+      margin-bottom: 20px;
+      font-weight: normal;
+    }
+
+    .hero-text p {
+      font-size: 17px;
+      color: #d5def0;
+      line-height: 1.7;
+      margin-bottom: 22px;
+      max-width: 620px;
+    }
+
+    .contact-box {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .contact-box div {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(25, 167, 255, 0.18);
+      padding: 12px 14px;
+      border-radius: 14px;
+      color: #ebf5ff;
+      box-shadow: inset 0 0 10px rgba(25, 167, 255, 0.06);
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid #19a7ff;
+      color: #ffffff;
+      font-weight: bold;
+      transition: 0.3s ease;
+      box-shadow: 0 0 15px rgba(25, 167, 255, 0.15);
+    }
+
+    .btn:hover {
+      background: #19a7ff;
+      color: #04111f;
+      transform: translateY(-2px);
+      box-shadow: 0 0 20px rgba(25, 167, 255, 0.45);
+    }
+
+    .btn.secondary {
+      background: rgba(255,255,255,0.03);
+    }
+
+    section {
+      max-width: 1100px;
+      margin: auto;
+      padding: 70px 20px;
+    }
+
+    .section-title {
+      font-size: 34px;
+      margin-bottom: 25px;
+      color: #19a7ff;
+      text-shadow: 0 0 15px rgba(25, 167, 255, 0.5);
+    }
+
+    .section-subtitle {
+      color: #cbd8ea;
+      margin-bottom: 25px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .projects-grid {
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .card {
+      background: rgba(10, 16, 30, 0.7);
+      border: 1px solid rgba(25, 167, 255, 0.2);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 0 24px rgba(0, 132, 255, 0.12);
+      transition: 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 0 28px rgba(25, 167, 255, 0.28);
+      border-color: rgba(25, 167, 255, 0.5);
+    }
+
+    .skill-chip {
+      display: inline-block;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(25, 167, 255, 0.1);
+      border: 1px solid rgba(25, 167, 255, 0.25);
+      color: #dff3ff;
+      margin: 6px 6px 0 0;
+      box-shadow: 0 0 12px rgba(25, 167, 255, 0.08);
+    }
+
+    .project-title {
+      font-size: 20px;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .project-text {
+      color: #c9d6e8;
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 28px 20px 40px;
+      color: #9eb6d4;
+      border-top: 1px solid rgba(25, 167, 255, 0.12);
+      margin-top: 30px;
+    }
+
+    @media (max-width: 850px) {
+      .hero-box {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .buttons {
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-text h1 {
+        font-size: 42px;
+      }
+
+      .profile-ring {
+        width: 220px;
+        height: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <nav>
+    <div class="nav-container">
+      <div class="logo">DhanWa</div>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav
+      <div class="hero-text">
+        <h1>Hi, I'm <span>dhanWa</span> </h1>
+        <h2>Electrical & Electronics Engineer | DevOps Learner | Tech Enthusiast</h2>
+        <p>
+          I’m DhanWa, an Electrical and Electronics Engineering student passionate about
+          electronics, coding, DevOps, mini projects, and hackathons. I enjoy learning how
+          systems work, building practical projects, and exploring real-world deployment using
+          Docker, Terraform, AWS, and web technologies.
+        </p>
+
+        <div class="contact-box" id="contact">
+          <div>📧 Email: dhanwamuggu08@gmail.com</div>
+          <div>📱 Phone: 9346769123</div>
+        </div>
+
+        <div class="buttons">
+          <a class="btn" href="https://github.com/dhanwamuggu08-tech/git.git" target="_blank">GitHub</a>
+          <a class="btn secondary" href="https://www.linkedin.com/in/dhanwa-muggu-942346377/" target="_blank">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2 class="section-title">Skills</h2>
+    <p class="section-subtitle">
+      These are some of the tools, technologies, and areas I am learning and working with.
+    </p>
+
+    <div class="card">
+      <span class="skill-chip">C</span>
+      <span class="skill-chip">Python</span>
+      <span class="skill-chip">Embedded C</span>
+      <span class="skill-chip">VLSI</span>
+      <span class="skill-chip">HTML</span>
+      <span class="skill-chip">Node.js</span>
+      <span class="skill-chip">Docker</span>
+      <span class="skill-chip">Terraform</span>
+      <span class="skill-chip">AWS</span>
+      <span class="skill-chip">Git & GitHub</span>
+      <span class="skill-chip">DevOps Basics</span>
+      <span class="skill-chip">Mini Projects</span>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2 class="section-title">Projects</h2>
+    <p class="section-subtitle">
+      A few project areas and practical implementations I’m interested in and building on.
+    </p>
+
+    <div class="grid projects-grid">
+      <div class="card">
+        <div class="project-title">AWS + Docker + Terraform Deployment</div>
+        <p class="project-text">
+          Built and deployed a Node.js application using Docker, pushed it to Docker Hub,
+          provisioned infrastructure on AWS EC2 with Terraform, and made the app publicly accessible.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="project-title">Electronics & Embedded Projects</div>
+        <p class="project-text">
+          Worked on electronics-based mini projects and explored practical implementation using
+          embedded concepts, hardware interfacing, and system-level understanding.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="project-title">VLSI & Digital Design Learning</div>
+        <p class="project-text">
+          Learned digital design concepts, multiplexers, Verilog basics, and how design logic is
+          structured and tested in hardware-oriented workflows.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="project-title">Hackathon & Problem-Solving Projects</div>
+        <p class="project-text">
+          Interested in fast-building useful ideas, learning by doing, and improving technical
+          skills through hands-on problem-solving and hackathon-style projects.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer">
+    Built by Dhanwa
+  </div>
+</body>
+</html>
